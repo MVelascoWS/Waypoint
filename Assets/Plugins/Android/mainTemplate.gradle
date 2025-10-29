@@ -1,0 +1,71 @@
+apply plugin: 'com.android.library'
+apply from: '../shared/keepUnitySymbols.gradle'
+apply from: '../shared/common.gradle'
+**APPLY_PLUGINS**
+
+configurations.all {
+    resolutionStrategy {
+        force 'androidx.core:core:1.9.0'
+        force 'androidx.arch.core:core-common:2.2.0'
+        force 'androidx.collection:collection:1.2.0'
+        force 'androidx.concurrent:concurrent-futures:1.1.0'
+        force 'androidx.interpolator:interpolator:1.0.0'
+        force 'androidx.lifecycle:lifecycle-common:2.6.0'
+    }
+
+    exclude group: 'androidx.arch.core', module: 'core-common'
+    exclude group: 'androidx.collection', module: 'collection'
+    exclude group: 'androidx.concurrent', module: 'concurrent-futures'
+    exclude group: 'androidx.interpolator', module: 'interpolator'
+    exclude group: 'androidx.lifecycle', module: 'lifecycle-common'
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+
+    implementation 'androidx.arch.core:core-common:2.2.0'
+    implementation 'androidx.collection:collection:1.2.0'
+    implementation 'androidx.concurrent:concurrent-futures:1.1.0'
+    implementation 'androidx.interpolator:interpolator:1.0.0'
+    implementation 'androidx.lifecycle:lifecycle-common:2.6.0'
+    
+**DEPS**}
+
+android {
+    namespace "com.unity3d.player"
+    ndkPath "**NDKPATH**"
+    ndkVersion "**NDKVERSION**"
+
+    compileSdk **APIVERSION**
+    buildToolsVersion = "**BUILDTOOLS**"
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        minSdk **MINSDK**
+        targetSdk **TARGETSDK**
+        ndk {
+            abiFilters **ABIFILTERS**
+            debugSymbolLevel **DEBUGSYMBOLLEVEL**
+        }
+        versionCode **VERSIONCODE**
+        versionName '**VERSIONNAME**'
+        consumerProguardFiles 'proguard-unity.txt'**USER_PROGUARD**
+**DEFAULT_CONFIG_SETUP**
+    }
+
+    lint {
+        abortOnError false
+    }
+
+    androidResources {
+        noCompress = **BUILTIN_NOCOMPRESS** + unityStreamingAssets.tokenize(', ')
+        ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:!CVS:!thumbs.db:!picasa.ini:!*~"
+    }**PACKAGING**
+}
+**IL_CPP_BUILD_SETUP**
+**SOURCE_BUILD_SETUP**
+**EXTERNAL_SOURCES**
